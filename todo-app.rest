@@ -1,0 +1,55 @@
+### Register
+POST http://localhost:5000/auth/register
+Content-Type: application/json
+
+{
+    "username": "prashidika",
+    "password": "123456"
+}
+
+### Login
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+    "username": "prashidika",
+    "password": "123456"
+}
+
+### Profile
+GET http://localhost:5000/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoicHJhc2hpZGlrYSIsImlhdCI6MTc4MjEwNjc5NCwiZXhwIjoxNzgyMTkzMTk0fQ.XlDQRq4Jc2Gwtz71M78NCmUBeVUciccjSO94mz_CGNM
+
+### Create Todo
+POST http://localhost:5000/todos
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoicHJhc2hpZGlrYSIsImlhdCI6MTc4MjEwNjc5NCwiZXhwIjoxNzgyMTkzMTk0fQ.XlDQRq4Jc2Gwtz71M78NCmUBeVUciccjSO94mz_CGNM
+
+{
+    "title": "Do laundry",
+    "description": "Create todo"
+}
+
+### Get Todos
+GET http://localhost:5000/todos
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoicHJhc2hpZGlrYSIsImlhdCI6MTc4MjEwNjc5NCwiZXhwIjoxNzgyMTkzMTk0fQ.XlDQRq4Jc2Gwtz71M78NCmUBeVUciccjSO94mz_CGNM
+
+### Update Todo
+PUT http://localhost:5000/todos/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoicHJhc2hpZGlrYSIsImlhdCI6MTc4MjEwNjc5NCwiZXhwIjoxNzgyMTkzMTk0fQ.XlDQRq4Jc2Gwtz71M78NCmUBeVUciccjSO94mz_CGNM
+
+{
+    "title": "Finish laundry",
+    "description": "(Edited)",
+    "completed": true
+}
+
+### Update Todo Status
+PATCH http://localhost:5000/todos/1/status
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoicHJhc2hpZGlrYSIsImlhdCI6MTc4MjEwNjc5NCwiZXhwIjoxNzgyMTkzMTk0fQ.XlDQRq4Jc2Gwtz71M78NCmUBeVUciccjSO94mz_CGNM
+
+{
+    "status": "ONGOING"
+}

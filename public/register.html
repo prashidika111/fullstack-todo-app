@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+     <h1 align="center" color="brown">ToDo List App</h1>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <meta name="description" content="Create your free ToDo list account and start organizing your todos." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="auth-logo">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <rect width="36" height="36" rx="10" fill="url(#logoGrad2)"/>
+              <path d="M10 18l5 5 11-11" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="logoGrad2" x1="0" y1="0" x2="36" y2="36">
+                  <stop stop-color="#6366f1"/>
+                  <stop offset="1" stop-color="#8b5cf6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1 class="auth-title">Create account</h1>
+          <p class="auth-subtitle">Join ToDo List and start getting organized.</p>
+        </div>
+
+        <div id="register-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+        <form id="register-form" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="reg-username" class="form-label">Username</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+                <path d="M10 10a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0H3z" fill="currentColor"/>
+              </svg>
+              <input
+                type="text"
+                id="reg-username"
+                name="username"
+                class="form-input"
+                placeholder="Choose a username (min 3 chars)"
+                autocomplete="username"
+                required
+                minlength="3"
+              />
+            </div>
+            <span class="field-error" id="reg-username-err"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+                <path d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2z" fill="currentColor"/>
+              </svg>
+              <input
+                type="password"
+                id="reg-password"
+                name="password"
+                class="form-input"
+                placeholder="Create a password (min 6 chars)"
+                autocomplete="new-password"
+                required
+                minlength="6"
+              />
+              <button type="button" class="toggle-password" id="toggle-reg-pw" aria-label="Toggle password visibility">
+                <svg viewBox="0 0 20 20" fill="none" class="eye-icon" id="eye-reg">
+                  <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" fill="currentColor"/>
+                  <path d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </button>
+            </div>
+            <span class="field-error" id="reg-password-err"></span>
+            <div class="strength-bar-wrapper" id="strength-wrapper">
+              <div class="strength-bar" id="strength-bar"></div>
+            </div>
+            <span class="strength-label" id="strength-label"></span>
+          </div>
+
+          <button type="submit" id="register-btn" class="btn btn-primary btn-full">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account?
+          <a href="login.html" class="auth-link">Sign in</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

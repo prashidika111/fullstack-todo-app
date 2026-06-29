@@ -1,0 +1,13 @@
+import { Router } from "express";
+import {createTodo, getTodos, getTodoById, updateTodo, completeTodo, updateStatusTodo, deleteTodo} from "../controllers/todoC.js";
+import authMiddleware from "../middleware/authM.js";
+const router = Router();
+router.use(authMiddleware);
+router.post("/", createTodo);
+router.get("/", getTodos);
+router.get("/:id", getTodoById);
+router.put("/:id", updateTodo);
+router.patch("/:id/complete", completeTodo);
+router.patch("/:id/status", updateStatusTodo);
+router.delete("/:id", deleteTodo);
+export default router;

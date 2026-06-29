@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <meta name="description" content="Manage all your tasks from your personal TaskFlow dashboard." />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="dashboard-page">
+
+    <header class="navbar">
+      <div class="navbar-inner">
+        <div class="navbar-brand">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#navLogoGrad)"/>
+            <path d="M10 18l5 5 11-11" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="navLogoGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-name">ToDo List</span>
+        </div>
+
+        <div class="navbar-right">
+          <div class="user-chip">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <span class="user-name" id="nav-username">User</span>
+          </div>
+          <button id="logout-btn" class="btn btn-ghost" aria-label="Log out">
+            <svg viewBox="0 0 20 20" fill="none" width="16" height="16">
+              <path d="M13 3h4a1 1 0 011 1v12a1 1 0 01-1 1h-4M9 14l4-4m0 0L9 6m4 4H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+
+      <section class="stats-row" id="stats-row" aria-label="Task statistics">
+        <div class="stat-card" id="stat-total">
+          <div class="stat-number" id="count-total">0</div>
+          <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card stat-not-started" id="stat-ns">
+          <div class="stat-number" id="count-ns">0</div>
+          <div class="stat-label">Not Started</div>
+        </div>
+        <div class="stat-card stat-ongoing" id="stat-ongoing">
+          <div class="stat-number" id="count-ongoing">0</div>
+          <div class="stat-label">Ongoing</div>
+        </div>
+        <div class="stat-card stat-completed" id="stat-completed">
+          <div class="stat-number" id="count-completed">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+      </section>
+
+      <section class="create-section" aria-labelledby="create-heading">
+        <div class="section-header">
+          <h2 id="create-heading" class="section-title">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            New Task
+          </h2>
+        </div>
+
+        <div id="create-form-body" class="create-form-body">
+          <div id="create-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+          <form id="create-todo-form" class="create-form" novalidate>
+            <div class="create-row">
+              <div class="form-group form-group-grow">
+                <label for="todo-title" class="form-label">Title <span class="required-star">*</span></label>
+                <input
+                  type="text"
+                  id="todo-title"
+                  class="form-input"
+                  placeholder="Give a title to your task..."
+                  required
+                  maxlength="120"
+                />
+                <span class="field-error" id="todo-title-err"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="todo-due" class="form-label">Due Date</label>
+                <input
+                  type="date"
+                  id="todo-due"
+                  class="form-input"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="todo-desc" class="form-label">Description</label>
+              <textarea
+                id="todo-desc"
+                class="form-input form-textarea"
+                placeholder="Describe your task in few words."
+                rows="3"
+                maxlength="500"
+              ></textarea>
+            </div>
+
+            <div class="create-actions">
+              <button type="submit" id="create-todo-btn" class="btn btn-primary">
+                <svg viewBox="0 0 20 20" fill="none" width="16" height="16">
+                  <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="btn-text">Add Task</span>
+                <span class="btn-spinner hidden" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="filter-section" aria-label="Filter tasks">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="ALL" id="filter-all">All</button>
+          <button class="filter-btn" data-filter="NOT_STARTED" id="filter-ns">Not Started</button>
+          <button class="filter-btn" data-filter="ONGOING" id="filter-ongoing">Ongoing</button>
+          <button class="filter-btn" data-filter="COMPLETED" id="filter-done">Completed</button>
+        </div>
+        <div class="search-wrapper">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+            <circle cx="9" cy="9" r="5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M14 14l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="todo-search" class="search-input" placeholder="Search tasks…" aria-label="Search tasks" />
+        </div>
+      </section>
+
+      <section class="todos-section" aria-labelledby="todos-heading">
+        <h2 id="todos-heading" class="sr-only">Your Tasks</h2>
+
+        <div id="todos-loading" class="todos-loading" aria-label="Loading tasks">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <div id="todos-empty" class="todos-empty hidden">
+          <svg viewBox="0 0 80 80" fill="none" width="80" height="80">
+            <circle cx="40" cy="40" r="38" stroke="url(#emptyGrad)" stroke-width="2"/>
+            <path d="M27 40l8 8 18-16" stroke="url(#emptyGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="emptyGrad" x1="0" y1="0" x2="80" y2="80">
+                <stop stop-color="#6366f1"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <h3 class="empty-title">No tasks yet. </h3>
+          <p class="empty-subtitle">Create a task to get started.</p>
+        </div>
+
+        <div id="todos-container" class="todos-grid hidden" role="list" aria-label="Todo list"></div>
+      </section>
+
+    </main>
+
+    <div id="delete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-box">
+        <div class="modal-icon">
+          <svg viewBox="0 0 24 24" fill="none" width="32" height="32">
+            <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+              stroke="#ef4444" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 id="modal-title" class="modal-title">Delete Task</h3>
+        <p class="modal-message">Are you sure you want to delete this task? This action cannot be undone.</p>
+        <div class="modal-actions">
+          <button id="modal-cancel" class="btn btn-outline">Cancel</button>
+          <button id="modal-confirm" class="btn btn-danger">
+            <span class="btn-text">Delete</span>
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
